@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Case Converter — Free Online Text Case Conversion Tool</title>
+<meta name="description" content="Free online case converter. Instantly convert text to UPPERCASE, lowercase, Title Case, Sentence case, camelCase, snake_case, kebab-case, PascalCase, and more. No sign-up. Works offline.">
+<meta name="keywords" content="case converter, text case converter, uppercase converter, lowercase converter, camelcase converter, snake case converter, title case converter, sentence case, kebab case, pascal case, convert text case online">
+<link rel="canonical" href="https://textcaseconverter.com/">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Case Converter — Free Online Text Case Conversion Tool">
+<meta property="og:description" content="Instantly convert text between 10 case formats: UPPER, lower, Title, Sentence, camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, and dot.case. Free, private, instant.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://textcaseconverter.com/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Case Converter — Free Online Text Case Conversion Tool">
+<meta name="twitter:description" content="Instantly convert text between 10 case formats. Free, private, instant.">
+
+<!-- Schema: WebApplication -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Case Converter",
+  "description": "Free online tool to convert text between uppercase, lowercase, title case, sentence case, camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, and dot.case formats.",
+  "url": "https://textcaseconverter.com/",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "Any",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "featureList": ["UPPERCASE","lowercase","Title Case","Sentence case","camelCase","snake_case","kebab-case","PascalCase","CONSTANT_CASE","dot.case"]
+}
+</script>
+
+<!-- Schema: FAQ -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is camelCase?",
+      "acceptedAnswer": { "@type": "Answer", "text": "camelCase is a naming convention where the first word is lowercase and each subsequent word starts with an uppercase letter, with no spaces or separators. Example: myVariableName. It is widely used in JavaScript, Java, and C# for variable and function names." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is snake_case?",
+      "acceptedAnswer": { "@type": "Answer", "text": "snake_case is a naming convention where all words are lowercase and separated by underscores. Example: my_variable_name. It is commonly used in Python, Ruby, and SQL for variable names, function names, and database column names." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is the difference between PascalCase and camelCase?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Both PascalCase and camelCase join words without spaces, but they differ in the first letter. PascalCase capitalizes the first letter of every word including the first (MyClassName). camelCase keeps the first letter lowercase and capitalizes subsequent words (myVariableName). PascalCase is used for class names; camelCase for variables and functions." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is kebab-case?",
+      "acceptedAnswer": { "@type": "Answer", "text": "kebab-case is a naming convention where all words are lowercase and separated by hyphens. Example: my-variable-name. It is widely used in URLs, CSS class names, HTML attributes, and file names." }
+    },
+    {
+      "@type": "Question",
+      "name": "Does this tool store my text?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. All text conversion happens entirely in your browser using JavaScript. Your text is never sent to any server, stored, or logged anywhere. The tool works even when you are offline." }
+    },
+    {
+      "@type": "Question",
+      "name": "What is CONSTANT_CASE?",
+      "acceptedAnswer": { "@type": "Answer", "text": "CONSTANT_CASE uses all uppercase letters with words separated by underscores. Example: MY_CONSTANT_VALUE. It is used in most programming languages to name constants and environment variables." }
+    }
+  ]
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;0,9..144,700;1,9..144,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root {
+  --bg:       #0e0e10;
+  --bg2:      #141416;
+  --bg3:      #1a1a1e;
+  --bg4:      #222228;
+  --line:     rgba(255,255,255,0.06);
+  --line2:    rgba(255,255,255,0.11);
+  --line3:    rgba(255,255,255,0.18);
+  --text:     #ede8e0;
+  --text2:    #948e84;
+  --text3:    #504c46;
+  --lime:     #c8f135;
+  --lime-dim: rgba(200,241,53,0.10);
+  --lime-bdr: rgba(200,241,53,0.25);
+  --teal:     #3dd9c4;
+  --teal-dim: rgba(61,217,196,0.10);
+  --amber:    #f0a429;
+  --amber-dim:rgba(240,164,41,0.10);
+  --serif:    'Fraunces', Georgia, serif;
+  --sans:     'DM Sans', sans-serif;
+  --mono:     'DM Mono', monospace;
+  --r:        8px;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* HEADER */
+.site-header {
+  border-bottom: 1px solid var(--line2);
+  padding: 52px 24px 40px;
+  text-align: center;
+  position: relative;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(200,241,53,0.07) 0%, transparent 70%);
+}
+.badge-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  border: 1px solid var(--lime-bdr);
+  border-radius: 20px;
+  padding: 4px 14px;
+  margin-bottom: 18px;
+  background: var(--lime-dim);
+}
+.site-header h1 {
+  font-family: var(--serif);
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 14px;
+  letter-spacing: -.02em;
+}
+.site-header h1 em {
+  color: var(--lime);
+  font-style: italic;
+  font-weight: 300;
+}
+.site-header p {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 520px;
+  margin: 0 auto 22px;
+  font-weight: 300;
+}
+.feature-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.fpill {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  color: var(--text3);
+  border: 1px solid var(--line2);
+  border-radius: 4px;
+  padding: 3px 10px;
+}
+.fpill.hi { color: var(--lime); border-color: var(--lime-bdr); background: var(--lime-dim); }
+
+/* LAYOUT */
+.wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 80px; }
+
+/* PRIVACY BAR */
+.privacy-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--teal-dim);
+  border: 1px solid rgba(61,217,196,0.2);
+  border-radius: var(--r);
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: var(--teal);
+}
+
+/* INPUT */
+.input-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.input-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+.input-actions { display: flex; gap: 8px; }
+.btn {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .06em;
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid;
+  cursor: pointer;
+  transition: all .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  line-height: 1;
+}
+.btn-ghost { background: transparent; border-color: var(--line2); color: var(--text2); }
+.btn-ghost:hover { border-color: var(--line3); color: var(--text); }
+.btn-lime { background: var(--lime); border-color: var(--lime); color: #0e0e10; font-weight: 500; }
+.btn-lime:hover { background: #d4f550; }
+
+textarea#input {
+  width: 100%;
+  min-height: 160px;
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.65;
+  padding: 16px;
+  resize: vertical;
+  transition: border-color .2s;
+  outline: none;
+  margin-bottom: 8px;
+}
+textarea#input::placeholder { color: var(--text3); }
+textarea#input:focus { border-color: var(--line3); }
+
+.stats-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+.stat-chip { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+.stat-chip span { color: var(--text2); }
+
+/* SHORTCUTS */
+.shortcuts-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  align-items: center;
+}
+.shortcuts-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+.sc-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--text3); }
+kbd {
+  font-family: var(--mono);
+  font-size: 10px;
+  background: var(--bg4);
+  border: 1px solid var(--line3);
+  border-radius: 3px;
+  padding: 1px 6px;
+  color: var(--text2);
+}
+
+/* CASES GRID */
+.cases-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+.cases-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 40px;
+}
+.case-card {
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  transition: border-color .2s, background .2s;
+  cursor: pointer;
+}
+.case-card:hover { border-color: var(--line3); background: var(--bg3); }
+.case-card.active { border-color: var(--lime-bdr); background: var(--lime-dim); }
+
+.case-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.case-name { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--text3); text-transform: uppercase; }
+.case-card.active .case-name { color: var(--lime); }
+
+.copy-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .06em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--line2);
+  background: transparent;
+  color: var(--text3);
+  cursor: pointer;
+  transition: all .15s;
+  flex-shrink: 0;
+}
+.copy-btn:hover { border-color: var(--lime-bdr); color: var(--lime); background: var(--lime-dim); }
+.copy-btn.copied { border-color: var(--lime-bdr); color: var(--lime); background: var(--lime-dim); }
+
+.case-output { font-family: var(--sans); font-size: 14px; line-height: 1.55; color: var(--text); word-break: break-all; min-height: 22px; }
+.case-output.empty { color: var(--text3); font-style: italic; font-size: 13px; word-break: normal; }
+
+.case-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .06em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  margin-top: 8px;
+}
+.tag-dev   { background: rgba(61,217,196,0.1);  color: var(--teal);  border: 1px solid rgba(61,217,196,0.2); }
+.tag-write { background: rgba(240,164,41,0.1);  color: var(--amber); border: 1px solid rgba(240,164,41,0.2); }
+
+/* ABOUT SECTION */
+.about-section { border-top: 1px solid var(--line2); padding-top: 52px; }
+.about-section h2 {
+  font-family: var(--serif);
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 600;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+.about-section h2 em { color: var(--lime); font-style: italic; font-weight: 300; }
+.about-lead {
+  color: var(--text2);
+  font-size: 14px;
+  max-width: 700px;
+  margin-bottom: 36px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* EXPLAINER GRID */
+.explainer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+  margin-bottom: 52px;
+}
+.exp-card {
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-radius: var(--r);
+  padding: 20px;
+}
+.exp-card-name { font-family: var(--mono); font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 8px; }
+.exp-example {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--lime);
+  margin-bottom: 10px;
+  padding: 4px 8px;
+  background: var(--lime-dim);
+  border-radius: 4px;
+  display: inline-block;
+}
+.exp-desc { font-size: 13px; color: var(--text2); line-height: 1.65; font-weight: 300; }
+.exp-used { margin-top: 10px; font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: .04em; }
+.exp-used strong { color: var(--text2); }
+
+/* FAQ */
+.faq-section { margin-bottom: 48px; }
+.faq-title { font-family: var(--serif); font-size: clamp(20px, 2.5vw, 28px); font-weight: 600; margin-bottom: 4px; }
+.faq-title em { color: var(--lime); font-style: italic; font-weight: 300; }
+.faq-sub { color: var(--text2); font-size: 13px; margin-bottom: 20px; font-weight: 300; }
+.faq-item { border-bottom: 1px solid var(--line2); }
+.faq-q {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  gap: 12px;
+  transition: color .15s;
+  user-select: none;
+}
+.faq-q:hover { color: var(--lime); }
+.faq-arr { font-size: 16px; color: var(--text3); flex-shrink: 0; transition: transform .25s; }
+.faq-item.open .faq-arr { transform: rotate(180deg); color: var(--lime); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.75;
+  font-weight: 300;
+  transition: max-height .3s ease, padding .3s;
+}
+.faq-item.open .faq-a { max-height: 400px; padding-bottom: 18px; }
+
+/* FOOTER */
+.site-footer { border-top: 1px solid var(--line2); padding: 28px 24px; text-align: center; }
+.footer-disc { font-size: 12px; color: var(--text3); max-width: 600px; margin: 0 auto 10px; line-height: 1.6; }
+.footer-copy { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--lime);
+  color: #0e0e10;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  padding: 10px 20px;
+  border-radius: 20px;
+  opacity: 0;
+  transition: all .25s;
+  pointer-events: none;
+  white-space: nowrap;
+  z-index: 100;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media(max-width:600px){
+  .shortcuts-bar { display: none; }
+  .cases-grid { grid-template-columns: 1fr; }
+  .explainer-grid { grid-template-columns: 1fr; }
+  .input-actions .btn-label { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="badge-top">⚡ Instant · Private · Free</div>
+  <h1>Text <em>Case</em> Converter</h1>
+  <p>Convert any text to 10 case formats instantly — from UPPERCASE and Title Case to camelCase, snake_case, kebab-case, and more.</p>
+  <div class="feature-pills">
+    <span class="fpill hi">10 case formats</span>
+    <span class="fpill">One-click copy per format</span>
+    <span class="fpill">Keyboard shortcuts</span>
+    <span class="fpill">Live character &amp; word count</span>
+    <span class="fpill">Works offline · text never leaves your browser</span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="privacy-bar">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    Your text is processed entirely in your browser. Nothing is ever sent to a server — not a single character.
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-header">
+    <div class="input-label">Your Text</div>
+    <div class="input-actions">
+      <button class="btn btn-ghost" onclick="pasteText()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+        <span class="btn-label">Paste</span>
+      </button>
+      <button class="btn btn-ghost" onclick="clearText()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+        <span class="btn-label">Clear</span>
+      </button>
+      <button class="btn btn-lime" onclick="copyAll()">Copy All</button>
+    </div>
+  </div>
+
+  <textarea id="input" placeholder="Type or paste your text here — all 10 formats update instantly…" oninput="convertAll()" autocomplete="off" spellcheck="false"></textarea>
+
+  <div class="stats-row">
+    <div class="stat-chip">Characters: <span id="s-chars">0</span></div>
+    <div class="stat-chip">Words: <span id="s-words">0</span></div>
+    <div class="stat-chip">Lines: <span id="s-lines">0</span></div>
+  </div>
+
+  <!-- SHORTCUTS -->
+  <div class="shortcuts-bar">
+    <span class="shortcuts-label">Shortcuts</span>
+    <span class="sc-item"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd> UPPER</span>
+    <span class="sc-item"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd> lower</span>
+    <span class="sc-item"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd> Title</span>
+    <span class="sc-item"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd> Sentence</span>
+    <span class="sc-item"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> camelCase</span>
+    <span class="sc-item"><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>K</kbd> kebab-case</span>
+    <span class="sc-item" style="margin-left:auto;color:var(--text3);font-size:10px;font-family:var(--mono)">Mac: use ⌘ instead of Ctrl</span>
+  </div>
+
+  <!-- CASES GRID -->
+  <div class="cases-label">Converted Formats — click any card to copy</div>
+  <div class="cases-grid" id="cases-grid"></div>
+
+  <!-- ABOUT / SEO -->
+  <section class="about-section">
+    <h2>Every Text Case, <em>Explained</em></h2>
+    <p class="about-lead">Different contexts follow different capitalization rules. Developers rely on camelCase, snake_case, and kebab-case because programming languages and frameworks enforce specific conventions. Writers use Title Case and Sentence case based on editorial style guides. URLs, CSS, and HTML attributes each have their own standards. This tool handles all of them in one place — no switching tabs, no copying between sites, no wasted time.</p>
+
+    <div class="explainer-grid">
+      <div class="exp-card">
+        <div class="exp-card-name">UPPERCASE</div>
+        <div class="exp-example">HELLO WORLD</div>
+        <p class="exp-desc">Every letter is capitalized. Used for acronyms, emphasis, SQL keywords, and any heading that demands immediate attention from the reader.</p>
+        <div class="exp-used"><strong>Used in:</strong> SQL keywords, acronyms, emphasis, headers</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">lowercase</div>
+        <div class="exp-example">hello world</div>
+        <p class="exp-desc">Every letter is lowercase. Common for email addresses, certain URL segments, casual writing, and normalizing text before processing.</p>
+        <div class="exp-used"><strong>Used in:</strong> email addresses, URL segments, text normalization</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">Title Case</div>
+        <div class="exp-example">The Quick Brown Fox</div>
+        <p class="exp-desc">First letter of each major word is capitalized. Minor words — articles, conjunctions, and short prepositions — stay lowercase unless they open the title.</p>
+        <div class="exp-used"><strong>Used in:</strong> article titles, book titles, headings, headlines</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">Sentence case</div>
+        <div class="exp-example">Hello world example</div>
+        <p class="exp-desc">Only the first letter of the entire phrase is capitalized, exactly like a normal sentence. Proper nouns retain their capitalization.</p>
+        <div class="exp-used"><strong>Used in:</strong> body copy, UI labels, button text, subtitles</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">camelCase</div>
+        <div class="exp-example">helloWorldExample</div>
+        <p class="exp-desc">First word is lowercase; each subsequent word begins with a capital letter. No spaces or separators. Named for its resemblance to camel humps.</p>
+        <div class="exp-used"><strong>Used in:</strong> JavaScript, Java, C# — variables and functions</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">PascalCase</div>
+        <div class="exp-example">HelloWorldExample</div>
+        <p class="exp-desc">Every word begins with a capital letter, including the first. Also called UpperCamelCase. The standard for class names across many languages.</p>
+        <div class="exp-used"><strong>Used in:</strong> class names, React components, C# methods</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">snake_case</div>
+        <div class="exp-example">hello_world_example</div>
+        <p class="exp-desc">All lowercase, words separated by underscores. Easy to read, naturally sorted, and widely supported across scripting and database languages.</p>
+        <div class="exp-used"><strong>Used in:</strong> Python, Ruby, SQL, database column names</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">kebab-case</div>
+        <div class="exp-example">hello-world-example</div>
+        <p class="exp-desc">All lowercase, words separated by hyphens. URL-safe by default. Named because the hyphens resemble skewers in a kebab.</p>
+        <div class="exp-used"><strong>Used in:</strong> URLs, CSS classes, HTML attributes, file names</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">CONSTANT_CASE</div>
+        <div class="exp-example">HELLO_WORLD_EXAMPLE</div>
+        <p class="exp-desc">All uppercase with underscores. Also called SCREAMING_SNAKE_CASE. Signals to other developers that this value is immutable and should never change.</p>
+        <div class="exp-used"><strong>Used in:</strong> constants, env variables, config keys, macros</div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-name">dot.case</div>
+        <div class="exp-example">hello.world.example</div>
+        <p class="exp-desc">All lowercase, words separated by dots. Less common than other conventions but used in specific ecosystems where dot notation signals hierarchy.</p>
+        <div class="exp-used"><strong>Used in:</strong> Java packages, config files, namespacing</div>
+      </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="faq-section">
+      <div class="faq-title">Common <em>Questions</em></div>
+      <div class="faq-sub">Everything you need to know about text case conversion.</div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is the difference between camelCase and PascalCase?<span class="faq-arr">▾</span></div>
+        <div class="faq-a">Both camelCase and PascalCase join words without spaces or separators, but they differ in how they treat the first word. camelCase keeps the first word entirely lowercase (myVariableName), while PascalCase capitalizes the first letter of every word including the first (MyVariableName). In practice, PascalCase is used for class names and React components, while camelCase is used for variable names and function names in JavaScript, Java, and C#.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">When should I use snake_case vs kebab-case?<span class="faq-arr">▾</span></div>
+        <div class="faq-a">The choice depends on context. Use snake_case in Python, Ruby, or SQL — any environment where underscores are valid identifier characters and hyphens would be interpreted as subtraction. Use kebab-case for URLs, HTML class names, CSS custom properties, and file names where hyphens are natural and URL-safe. Many style guides enforce one over the other, so check your language or framework documentation when in doubt.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What are the Title Case rules — which words stay lowercase?<span class="faq-arr">▾</span></div>
+        <div class="faq-a">Title Case capitalizes the first letter of all major words and leaves minor words lowercase — unless they are the first or last word of the title. Minor words include: articles (a, an, the), coordinating conjunctions (and, but, or, nor, for, so, yet), and short prepositions (at, by, in, of, on, to, up). Different editorial style guides (APA, Chicago, MLA) have slightly different rules, but this tool follows the most widely used convention for headlines and web content.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Does this tool store or transmit my text?<span class="faq-arr">▾</span></div>
+        <div class="faq-a">No. All conversion happens entirely in your browser using JavaScript. Your text is never sent to any server, never stored in a database, and never logged anywhere. You can verify this by disconnecting from the internet — the tool continues to work perfectly offline once the page has loaded. There is no account, no sign-up, and no limit on how much text you can convert.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is CONSTANT_CASE and why is it used?<span class="faq-arr">▾</span></div>
+        <div class="faq-a">CONSTANT_CASE (also called SCREAMING_SNAKE_CASE or UPPER_SNAKE_CASE) uses all uppercase letters with words separated by underscores. It is a widely adopted convention used in most programming languages to name values that should never change — constants, environment variables, and configuration keys. The all-caps styling is a signal to other developers: this value is immutable. Common examples include MAX_RETRIES, DATABASE_URL, and API_KEY.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I convert multiple paragraphs or large blocks of text?<span class="faq-arr">▾</span></div>
+        <div class="faq-a">Yes. The tool handles any amount of text, from a single word to multiple paragraphs. For writing conversions (UPPER, lower, Title Case, Sentence case), the full text block is converted while preserving line breaks and punctuation. For code-style conversions (camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, dot.case), each line is converted independently and words are extracted cleanly from the input.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What keyboard shortcuts does this tool support?<span class="faq-arr">▾</span></div>
+        <div class="faq-a">Six keyboard shortcuts let you copy converted text without touching your mouse: Ctrl+Shift+U for UPPERCASE, Ctrl+Shift+L for lowercase, Ctrl+Shift+T for Title Case, Ctrl+Shift+S for Sentence case, Ctrl+Shift+C for camelCase, and Ctrl+Shift+K for kebab-case. Each shortcut instantly copies the converted result to your clipboard. On Mac, use the Command (⌘) key instead of Ctrl.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What is dot.case used for?<span class="faq-arr">▾</span></div>
+        <div class="faq-a">dot.case uses lowercase words separated by dots. It appears in Java package names (com.example.myapp), configuration file keys in many frameworks (server.port, app.name), and some namespacing and logging systems where dots express a hierarchy. It is less common than snake_case or kebab-case in day-to-day use but appears frequently in enterprise Java, Spring Boot, and property file configurations.</div>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-disc">
+    All text processing is done locally in your browser. No data is transmitted, stored, or shared with any third party. Free to use with no account, no sign-up, and no limits.
+  </div>
+  <div class="footer-copy">© 2025 textcaseconverter.com — Free forever</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CASE DEFINITIONS ─────────────────────────────────────────────
+const CASES = [
+  { id:'upper',    name:'UPPERCASE',     tag:'write', tagLabel:'Writing',   desc:'All caps — emphasis, SQL, acronyms' },
+  { id:'lower',    name:'lowercase',     tag:'write', tagLabel:'Writing',   desc:'All lowercase — normalize, URLs' },
+  { id:'title',    name:'Title Case',    tag:'write', tagLabel:'Writing',   desc:'Headings and article titles' },
+  { id:'sentence', name:'Sentence case', tag:'write', tagLabel:'Writing',   desc:'UI labels, body copy, subtitles' },
+  { id:'camel',    name:'camelCase',     tag:'dev',   tagLabel:'Dev',       desc:'JS, Java, C# — variables & functions' },
+  { id:'pascal',   name:'PascalCase',    tag:'dev',   tagLabel:'Dev',       desc:'Classes, React components' },
+  { id:'snake',    name:'snake_case',    tag:'dev',   tagLabel:'Dev',       desc:'Python, Ruby, SQL columns' },
+  { id:'kebab',    name:'kebab-case',    tag:'dev',   tagLabel:'Dev',       desc:'URLs, CSS classes, HTML attributes' },
+  { id:'constant', name:'CONSTANT_CASE', tag:'dev',   tagLabel:'Dev',       desc:'Constants, env vars, config keys' },
+  { id:'dot',      name:'dot.case',      tag:'dev',   tagLabel:'Dev',       desc:'Java packages, config files' },
+];
+
+const MINOR_WORDS = new Set(['a','an','the','and','but','or','nor','for','so','yet','at','by','in','of','on','to','up','as','if','vs','via','nor','per']);
+
+// ── CONVERSION FUNCTIONS ─────────────────────────────────────────
+function toWords(text) {
+  return text
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
+    .replace(/[_\-\.]+/g, ' ')
+    .replace(/[^\w\s]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+}
+
+const CONVERT = {
+  upper:    t => t.toUpperCase(),
+  lower:    t => t.toLowerCase(),
+  title:    t => {
+    const words = t.split(/(\s+)/);
+    return words.map((w, i) => {
+      if (/^\s+$/.test(w)) return w;
+      const lower = w.toLowerCase();
+      const isFirst = i === 0 || words.slice(0,i).every(x => /^\s+$/.test(x));
+      const isLast  = words.slice(i+1).every(x => /^\s+$/.test(x));
+      if (isFirst || isLast || !MINOR_WORDS.has(lower)) return w[0].toUpperCase() + w.slice(1).toLowerCase();
+      return lower;
+    }).join('');
+  },
+  sentence: t => {
+    if (!t) return t;
+    return t.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g, c => c.toUpperCase());
+  },
+  camel:    t => t.split('\n').map(line => {
+    const words = toWords(line);
+    if (!words.length) return '';
+    return words[0].toLowerCase() + words.slice(1).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join('');
+  }).join('\n'),
+  pascal:   t => t.split('\n').map(line =>
+    toWords(line).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join('')
+  ).join('\n'),
+  snake:    t => t.split('\n').map(line => toWords(line).map(w => w.toLowerCase()).join('_')).join('\n'),
+  kebab:    t => t.split('\n').map(line => toWords(line).map(w => w.toLowerCase()).join('-')).join('\n'),
+  constant: t => t.split('\n').map(line => toWords(line).map(w => w.toUpperCase()).join('_')).join('\n'),
+  dot:      t => t.split('\n').map(line => toWords(line).map(w => w.toLowerCase()).join('.')).join('\n'),
+};
+
+// ── BUILD GRID ───────────────────────────────────────────────────
+function buildGrid() {
+  document.getElementById('cases-grid').innerHTML = CASES.map(c => `
+    <div class="case-card" id="card-${c.id}" onclick="copyCase('${c.id}')">
+      <div class="case-card-top">
+        <div class="case-name">${c.name}</div>
+        <button class="copy-btn" id="copybtn-${c.id}" onclick="event.stopPropagation(); copyCase('${c.id}')">Copy</button>
+      </div>
+      <div class="case-output empty" id="out-${c.id}">Converted text will appear here…</div>
+      <span class="case-tag tag-${c.tag}">${c.tagLabel} — ${c.desc}</span>
+    </div>
+  `).join('');
+}
+
+// ── CONVERT ──────────────────────────────────────────────────────
+function convertAll() {
+  const raw = document.getElementById('input').value;
+  document.getElementById('s-chars').textContent = raw.length.toLocaleString();
+  document.getElementById('s-words').textContent = raw.trim() ? raw.trim().split(/\s+/).length.toLocaleString() : '0';
+  document.getElementById('s-lines').textContent = raw ? raw.split('\n').length.toLocaleString() : '0';
+
+  CASES.forEach(c => {
+    const el = document.getElementById('out-' + c.id);
+    if (!raw.trim()) {
+      el.textContent = 'Converted text will appear here…';
+      el.classList.add('empty');
+    } else {
+      el.textContent = CONVERT[c.id](raw);
+      el.classList.remove('empty');
+    }
+  });
+}
+
+// ── COPY ─────────────────────────────────────────────────────────
+function copyCase(id) {
+  const el = document.getElementById('out-' + id);
+  if (el.classList.contains('empty')) return;
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    const btn = document.getElementById('copybtn-' + id);
+    const card = document.getElementById('card-' + id);
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    card.classList.add('active');
+    showToast('Copied ' + CASES.find(c => c.id === id).name);
+    setTimeout(() => {
+      btn.textContent = 'Copy';
+      btn.classList.remove('copied');
+      card.classList.remove('active');
+    }, 1800);
+  });
+}
+
+function copyAll() {
+  const raw = document.getElementById('input').value;
+  if (!raw.trim()) { showToast('Nothing to copy — paste some text first'); return; }
+  const all = CASES.map(c => `${c.name}:\n${CONVERT[c.id](raw)}`).join('\n\n');
+  navigator.clipboard.writeText(all).then(() => showToast('All 10 formats copied!'));
+}
+
+async function pasteText() {
+  try {
+    const text = await navigator.clipboard.readText();
+    document.getElementById('input').value = text;
+    convertAll();
+  } catch(e) {
+    document.getElementById('input').focus();
+  }
+}
+
+function clearText() {
+  document.getElementById('input').value = '';
+  convertAll();
+  document.getElementById('input').focus();
+}
+
+// ── TOAST ─────────────────────────────────────────────────────────
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 1800);
+}
+
+// ── KEYBOARD SHORTCUTS ────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  const mod = e.ctrlKey || e.metaKey;
+  if (!mod || !e.shiftKey) return;
+  const map = { u:'upper', l:'lower', t:'title', s:'sentence', c:'camel', k:'kebab' };
+  const id = map[e.key.toLowerCase()];
+  if (!id) return;
+  e.preventDefault();
+  const raw = document.getElementById('input').value;
+  if (!raw.trim()) return;
+  navigator.clipboard.writeText(CONVERT[id](raw)).then(() => {
+    showToast('Copied ' + CASES.find(c => c.id === id).name);
+  });
+});
+
+// ── FAQ ───────────────────────────────────────────────────────────
+function toggleFaq(el) {
+  const item = el.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if (!wasOpen) item.classList.add('open');
+}
+
+// ── INIT ──────────────────────────────────────────────────────────
+buildGrid();
+convertAll();
+</script>
+</body>
+</html>
